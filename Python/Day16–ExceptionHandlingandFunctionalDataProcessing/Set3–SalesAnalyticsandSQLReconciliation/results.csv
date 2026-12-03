@@ -1,0 +1,8 @@
+Metric,Python result,SQL result (SQLite),Status,Difference explanation
+Revenue per category,"[('Clothing', 1100), ('Electronics', 2700), ('Grocery', 1500)]","[('Clothing', 1100), ('Electronics', 2700), ('Grocery', 1500)]",MATCH,None
+Top 3 customers,"[('Ravi', 1900), ('Asha', 1800), ('Dev', 800)]","[('Ravi', 1900), ('Asha', 1800), ('Dev', 800)]",MATCH,None
+High/low orders,"[('High', 2), ('Low', 5)]","[('High', 2), ('Low', 5)]",MATCH,None
+Monthly sales,"[('2026-01', 1600), ('2026-02', 2900), ('2026-03', 800)]","[('2026-01', 1600), ('2026-02', 2900), ('2026-03', 800)]",MATCH,None
+Repeat customers,"[('Asha', 2), ('Dev', 2), ('Ravi', 2)]","[('Asha', 2), ('Dev', 2), ('Ravi', 2)]",MATCH,None
+Average basket,"[('Average', 757.14)]","[('Average', 757.14)]",MATCH,None
+Region/city counts,"[('South', 'Chennai', 2), ('South', 'Madurai', 2), ('West', 'Mumbai', 2), ('West', 'Pune', 1)]","[('South', 'Chennai', 2), ('South', 'Madurai', 2), ('West', 'Mumbai', 2), ('West', 'Pune', 1)]",MATCH,None

@@ -1,0 +1,18 @@
+row_number,payment_id,amount,payment_mode,error_type,error_message
+26,,2500,UPI,ValueError,Payment ID cannot be empty
+31,P030,3000,UNKNOWN,KeyError,'UNKNOWN'
+41,P040,invalid,NET_BANKING,InvalidAmountError,Invalid amount: invalid
+51,P050,-500,CARD,InvalidAmountError,Invalid amount: -500
+61,P060,6000,UNKNOWN,KeyError,'UNKNOWN'
+76,,7500,CASH,ValueError,Payment ID cannot be empty
+81,P080,invalid,NET_BANKING,InvalidAmountError,Invalid amount: invalid
+91,P090,9000,UNKNOWN,KeyError,'UNKNOWN'
+101,P100,-500,NET_BANKING,InvalidAmountError,Invalid amount: -500
+121,P120,invalid,NET_BANKING,InvalidAmountError,Invalid amount: invalid
+126,,12500,UPI,ValueError,Payment ID cannot be empty
+151,P150,-500,CARD,InvalidAmountError,Invalid amount: -500
+161,P160,invalid,NET_BANKING,InvalidAmountError,Invalid amount: invalid
+176,,17500,CASH,ValueError,Payment ID cannot be empty
+181,P180,18000,UNKNOWN,KeyError,'UNKNOWN'
+200,P001,19900,CASH,ReconciliationError,Duplicate payment ID
+201,P200,-500,NET_BANKING,InvalidAmountError,Invalid amount: -500

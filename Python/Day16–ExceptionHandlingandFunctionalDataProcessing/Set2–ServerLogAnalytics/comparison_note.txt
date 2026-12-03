@@ -1,0 +1,13 @@
+LOG ANALYSIS - COMPARISON NOTE
+
+Benchmark: 100,000 generated log lines; both implementations parse lazily and retain only ERROR response times. Outputs were verified equal.
+Runtime: Python 3.13.5
+
+comprehension: 33334 errors, 0.452 s, 966.22 KiB peak
+explicit_loop: 33334 errors, 0.446 s, 966.09 KiB peak
+
+The comprehension is concise for simple filtering and mapping. The explicit loop is easier to extend with branching, logging and debugging. Both retain a list of matching values and have O(k) output memory for k errors; neither stores all 100,000 lines. A generator expression can reduce memory further if results are consumed incrementally. Measurements are single-run observations with tracemalloc enabled and vary by machine. The main analysis materializes records for repeated grouping and sorting, unlike the benchmark.
+
+Both reduce and max return the same maximum; max is clearer and generally faster because it avoids a Python callback per item. Hourly counts use sorted groupby; first ten errors retain file order. Average response time includes all valid levels. Malformed lines are collected and skipped.
+
+Run: python log_analysis.py

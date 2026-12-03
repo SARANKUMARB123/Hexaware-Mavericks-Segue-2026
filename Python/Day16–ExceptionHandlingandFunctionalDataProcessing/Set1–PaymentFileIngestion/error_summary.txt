@@ -1,0 +1,19 @@
+DAILY PAYMENT SETTLEMENT REPORT
+=============================================
+Total records: 200
+Successful: 183
+Failed: 17
+Success rate: 91.50%
+
+FAILURES PER ERROR TYPE
+ValueError: 4
+KeyError: 4
+InvalidAmountError: 8
+ReconciliationError: 1
+
+TOTAL AMOUNT PER PAYMENT MODE
+UPI            : Rs. 480,000.00
+CARD           : Rs. 468,000.00
+CASH           : Rs. 460,100.00
+NET_BANKING    : Rs. 416,000.00
+Grand Total: Rs. 1,824,100.00

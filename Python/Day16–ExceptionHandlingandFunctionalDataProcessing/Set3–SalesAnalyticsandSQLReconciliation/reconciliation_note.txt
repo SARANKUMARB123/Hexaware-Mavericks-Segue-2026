@@ -1,0 +1,9 @@
+RETAIL ANALYTICS RECONCILIATION
+
+The original Day 6 SQL Server report and dataset were not supplied. This demonstration uses eight synthetic orders, seven valid and one missing price. SQL queries were actually executed using SQLite, not SQL Server. Equivalent SQL Server queries and seed data are supplied separately for verification. All seven comparisons matched on the sample; this does not establish parity with the original Day 6 report.
+
+Assumptions: one row per order; price is total order value in rupees; high value means >= 1000; top N is 3; repeat customers have more than one valid order. Missing prices are rejected in Python and excluded by SQL filters. Average basket uses statistics.mean and is rounded to two decimals; SQL casts price to FLOAT before AVG to avoid integer truncation. Customer ties are ordered by name. Region/city counts exclude rejected orders. Real SQL Server collation and rounding may differ for other datasets.
+
+A plain loop is preferable for validation, exception handling, logging, multiple side effects, or complex branching. The clean generator uses a loop so a missing price can be reported and processing can continue. Comprehensions are clearer for simple transformations and filtering; generator expressions avoid creating unnecessary intermediate lists. The nested grouping is suitable for small samples; a single-pass dictionary accumulation is preferable for large datasets.
+
+Run: python retail_analytics.py
