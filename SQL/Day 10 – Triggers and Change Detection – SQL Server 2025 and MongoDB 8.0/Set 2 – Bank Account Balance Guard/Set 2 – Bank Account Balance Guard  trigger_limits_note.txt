@@ -1,0 +1,54 @@
+BANK AUDIT SYSTEM - TRIGGER LIMITS
+
+1. Audit integrity
+The transaction trigger records inserts, updates and deletes using inserted
+and deleted, including multi-row statements. A separate balance trigger
+records actual account balance changes. SQL Server 2022 append-only ledger
+tables prevent ordinary modification or deletion of audit rows. For genuine
+tamper evidence against privileged or offline attacks, export ledger digests
+to independently protected storage and verify them regularly. This demo does
+not configure external digest storage. Audit rows roll back with the parent
+transaction; rejected attempts need independent logging if required.
+
+2. Batch validation
+The view trigger checks every proposed balance before writing anything.
+If one savings account would become negative, THROW rejects the whole batch.
+A base-table CHECK constraint protects against bypassing the view. This demo
+assumes all account types must remain nonnegative, with no overdraft facility.
+Transaction records are audited independently; they do not automatically post
+to account balances. A production posting procedure should update both in one
+transaction and enforce authorization and accounting rules.
+
+3. Nested and recursive triggers
+Nested triggers occur when one trigger causes another trigger to execute.
+The view-to-accounts-to-balance-audit chain is a useful example. Recursion
+occurs when a trigger causes itself to run again, directly or indirectly.
+SQL Server limits nesting to 32 levels. The test uses a separate table and a
+three-level cap to demonstrate recursion safely. An object-specific
+TRIGGER_NESTLEVEL guard prevents repeated work. RECURSIVE_TRIGGERS OFF disables
+direct AFTER-trigger recursion; indirect AFTER-trigger recursion also depends
+on the server's nested triggers setting. Avoid changing that server-wide
+setting merely for this assignment. Expected recursion results assume nested
+triggers are enabled. The test leaves direct recursion disabled.
+
+4. Other limits
+Hidden logic makes debugging harder. Cascading triggers can increase locking,
+latency and deadlock risk. Keep triggers short and set-based. External fraud
+notifications and approval workflows are better handled by application code
+or asynchronous workers rather than inside a database transaction.
+
+5. MongoDB change streams
+A change stream requires a replica set or sharded cluster, not a standalone
+server. Run watch_alerts.js using mongosh --file watch_alerts.js against that
+deployment, then insert a sample alert in a second shell. The listener prints
+new committed insert events, unlike a synchronous SQL trigger it cannot block
+the original write. A production consumer should persist resume tokens,
+reconnect on failure and handle duplicate delivery. The sample prints tokens
+but does not persist them or replay historical alerts.
+
+6. Execution and evidence
+Run triggers.sql and then test_evidence.sql in SSMS using SQL Server 2022 or
+later, with permission to create a database and change its options. Run the
+MongoDB script separately. The SQL test comments describe expected outcomes;
+actual evidence must be captured from your database. These scripts have not
+been executed against live database servers.

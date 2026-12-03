@@ -1,0 +1,27 @@
+HOSPITAL ADMISSION SYSTEM - WRITTEN JUSTIFICATION
+
+Capacity validation
+The capacity trigger calculates the net change in occupancy for each ward using inserted and deleted. It handles multiple admissions, transfers and deletions. Conditional updates of ward counters protect against concurrent admissions; if any ward cannot accept the change, THROW rejects the statement. Concurrent transactions may deadlock and should be retried by the application.
+
+Multi-row test
+Initially General has two of three beds occupied and ICU has one of two occupied. The test tries to add two patients to General and one to ICU. General would exceed capacity, so the entire statement fails, including the otherwise valid ICU admission. Occupancy and audit records remain unchanged. Expected final occupancy after the remaining tests is General 1/3 and ICU 2/2. These are predicted results; run the test script to capture actual evidence.
+
+Audit history
+The AFTER audit trigger records each committed insert, update and deletion with old and new values, login and UTC time. Failed or rolled-back admissions do not produce permanent audit rows. Ordinary staff are denied direct audit modifications. This is not cryptographic immutability and privileged administrators can still alter the database. Protect patient data with appropriate access controls and retention policies.
+
+Constraint or stored procedure?
+A CHECK constraint is better for a simple row-level rule such as capacity > 0 or occupied_beds between zero and capacity. It is declarative and easier to maintain. A normal CHECK constraint alone cannot reliably enforce the number of admissions across multiple rows and tables. This implementation combines a constraint with a trigger that maintains the counter.
+A stored procedure is better when admissions require a workflow such as patient verification, bed selection, approval and billing. It can validate and reserve a bed in one transaction before inserting an admission. Direct table writes must be restricted if the procedure is the sole enforcement mechanism.
+
+Trigger limitations
+Triggers introduce hidden execution logic, extra locking and potential cascading operations. Keep them short and set-based. Do not allow ordinary staff to change counters directly or truncate admissions. Each admission row represents an occupied bed; deleting it represents discharge. A real hospital should retain discharge status and timestamps rather than delete clinical records.
+
+MongoDB change stream
+The script monitors inserts in ward_alerts with severity exactly equal to 'critical'. It prints the ward, time and message. MongoDB must run as a replica set or sharded cluster, not a standalone server. Start the monitor before inserting test alerts. A change stream observes committed changes asynchronously; unlike a SQL trigger, it cannot block the original write. Production consumers should persist resume tokens and handle reconnects.
+
+Execution
+1. Run triggers.sql in SSMS on a fresh SQL Server database (SQL Server 2016 SP1 or later).
+2. Run test_evidence.sql and capture the result grids.
+3. Run watch_wards.js using mongosh on a replica set and use the commented test commands in a second shell.
+
+The SQL and MongoDB scripts are demonstration code, not live-tested database results. The two wards, capacities and patient names are fictional.
