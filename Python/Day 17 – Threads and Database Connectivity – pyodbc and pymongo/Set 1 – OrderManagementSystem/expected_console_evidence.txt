@@ -1,0 +1,26 @@
+ILLUSTRATIVE EXPECTED OUTPUT ONLY — NOT AN EXECUTED SQL SERVER TEST
+Fresh database, no other clients modifying data.
+TASK 1: CRUD
+Created: 1
+Updated: REVIEWED
+Deletion verified: True
+TASK 2: ROLLBACK
+Successful order: 2
+Before (stock, orders): (5, 1)
+Expected error: Insufficient stock. Order failed.
+After (stock, orders): (5, 1)
+Rollback verified: True
+TASK 3: SQL INJECTION
+Unsafe rows: 4
+Safe rows: 0
+Injection prevented: True
+TASK 4: FETCH METHODS
+Total records: 4
+Batch size: 2
+Batch size: 2
+TASK 5: CONCURRENT ORDERS
+Requests: 20; Successful: 20; Failed: 0
+Stock before: 50 Stock after: 30
+Inventory consistency: True
+ALL FIVE TASKS COMPLETED SUCCESSFULLY
+Actual order IDs, thread names, timestamps and driver error text may vary.

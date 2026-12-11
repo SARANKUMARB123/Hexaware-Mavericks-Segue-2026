@@ -1,0 +1,7 @@
+Workload,Mode,Seconds,Speedup
+I/O simulation,Sequential,1.202435,1.0
+I/O simulation,Threads,0.303636,3.96
+I/O simulation,Processes,0.337012,3.568
+CPU Python,Sequential,0.604314,1.0
+CPU Python,Threads,0.647323,0.934
+CPU Python,Processes,0.293444,2.059

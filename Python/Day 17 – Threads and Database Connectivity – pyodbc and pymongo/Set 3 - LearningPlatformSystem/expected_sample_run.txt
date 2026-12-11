@@ -1,0 +1,15 @@
+ILLUSTRATIVE EXPECTED OUTPUT — not actual database evidence
+TASK 1: Feedback CRUD
+Inserted: <generated ObjectId>
+Updated: 1
+Deleted: 1
+TASK 2: Combined SQL and MongoDB
+Learner 1, Python, progress 2, rating 4
+TASK 3: Activity indexes
+Duplicate event rejected
+Indexes: _id_, unique_event, ttl_activity
+TASK 4: Feedback for 50 learners
+Sequential: <measured>s; concurrent: <measured>s; speedup: <measured>x
+Results matched: 50
+TASK 5: Retry and timeout handling enabled
+ALL FIVE TASKS COMPLETED
