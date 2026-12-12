@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_coupon_and_loyalty_regression ______________________
+
+    def test_coupon_and_loyalty_regression():
+>       assert final_price('A', 1000, 10, 5) == Decimal('850.00')
+E       AssertionError: assert Decimal('700.00') == Decimal('850.00')
+E        +  where Decimal('700.00') = final_price('A', 1000, 10, 5)
+E        +  and   Decimal('850.00') = Decimal('850.00')
+
+test_discount.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED test_discount.py::test_coupon_and_loyalty_regression - AssertionError: assert Decimal('700.00') == Decimal('850.00')
+ +  where Decimal('700.00') = final_price('A', 1000, 10, 5)
+ +  and   Decimal('850.00') = Decimal('850.00')
+1 failed in 0.06s
+Exit code: 1
